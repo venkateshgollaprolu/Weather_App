@@ -8,9 +8,9 @@ The application features a premium glassmorphism interface, city search, current
 
 ## 🌐 Live Demo
 
-**Live Website:** Add your GitHub Pages URL here after deployment.
+🚀 **Live Website:** https://venkateshgollaprolu.github.io/Weather_App/
 
-**GitHub Repository:** https://github.com/venkateshgollaprolu/Weather_App
+💻 **GitHub Repository:** https://github.com/venkateshgollaprolu/Weather_App
 
 ---
 
