@@ -98,28 +98,32 @@ Displays the following weather details:
 
 ## 🖥️ Application Screenshots
 
-Explore the application's interface across desktop and mobile devices, featuring both dark and light themes.
+Explore the Weather App across desktop and mobile devices, featuring dark and light themes.
 
 ### Desktop — Dark Mode
 
-\<p align="center">
-&#x20; \<img src="screenshots/desktop-dark-mode1.png" width="49%" alt="Weather App Desktop Dark Mode - Screenshot 1">
-&#x20; \<img src="screenshots/desktop-dark-mode2.png" width="49%" alt="Weather App Desktop Dark Mode - Screenshot 2">
-\</p>
+| Screenshot 1 | Screenshot 2 |
+|---|---|
+| ![Desktop Dark 1](screenshots/desktop-dark-mode1.png) | ![Desktop Dark 2](screenshots/desktop-dark-mode2.png) |
 
 ### Desktop — Light Mode
 
-\<p align="center">   \<img src="screenshots/desktop-light-mode1.png" width="49%" alt="Weather App Desktop Light Mode - Screenshot 1">   \<img src="screenshots/desktop-light-mode2.png" width="49%" alt="Weather App Desktop Light Mode - Screenshot 2"> \</p>
+| Screenshot 1 | Screenshot 2 |
+|---|---|
+| ![Desktop Light 1](screenshots/desktop-light-mode1.png) | ![Desktop Light 2](screenshots/desktop-light-mode2.png) |
 
 ### Mobile — Dark Mode
 
-\<p align="center">   \<img src="screenshots/mobile-dark-mode1.jpeg" width="32%" alt="Weather App Mobile Dark Mode - Screenshot 1">   \<img src="screenshots/mobile-dark-mode2.jpeg" width="32%" alt="Weather App Mobile Dark Mode - Screenshot 2">   \<img src="screenshots/mobile-dark-mode3.jpeg" width="32%" alt="Weather App Mobile Dark Mode - Screenshot 3"> \</p>
+| Screenshot 1 | Screenshot 2 | Screenshot 3 |
+|---|---|---|
+| ![Mobile Dark 1](screenshots/mobile-dark-mode1.jpeg) | ![Mobile Dark 2](screenshots/mobile-dark-mode2.jpeg) | ![Mobile Dark 3](screenshots/mobile-dark-mode3.jpeg) |
 
 ### Mobile — Light Mode
 
-\<p align="center">   \<img src="screenshots/mobile-light-mode1.jpeg" width="32%" alt="Weather App Mobile Light Mode - Screenshot 1">   \<img src="screenshots/mobile-light-mode2.jpeg" width="32%" alt="Weather App Mobile Light Mode - Screenshot 2">   \<img src="screenshots/mobile-light-mode3.jpeg" width="32%" alt="Weather App Mobile Light Mode - Screenshot 3"> \</p>
+| Screenshot 1 | Screenshot 2 | Screenshot 3 |
+|---|---|---|
+| ![Mobile Light 1](screenshots/mobile-light-mode1.jpeg) | ![Mobile Light 2](screenshots/mobile-light-mode2.jpeg) | ![Mobile Light 3](screenshots/mobile-light-mode3.jpeg) |
 
----
 
 ## 🛠️ Technologies Used
 
