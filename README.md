@@ -3,11 +3,15 @@
 A modern, responsive weather application built using **HTML5, CSS3, and JavaScript**, integrated with the **Open-Meteo API** to retrieve current weather conditions and seven-day forecasts for cities around the world.
 
 Featuring a premium glassmorphism interface, city search, current location detection, recent search history, and dark/light themes.
-
-\<p align="center">   \<a href="[https://venkateshgollaprolu.github.io/Weather_App/](https://venkateshgollaprolu.github.io/Weather_App/)">     \<strong>🚀 Live Demo\</strong>   \</a>   \&nbsp; | \&nbsp;   \<a href="[https://github.com/venkateshgollaprolu/Weather_App](https://github.com/venkateshgollaprolu/Weather_App)">     \<strong>💻 GitHub Repository\</strong>   \</a> \</p>
-
 ---
 
+## 🌐 Project Links
+
+🚀 **Live Demo:** [Weather App](https://venkateshgollaprolu.github.io/Weather_App/)
+
+💻 **GitHub Repository:** [Weather_App](https://github.com/venkateshgollaprolu/Weather_App)
+
+---
 ## 📌 Project Overview
 
 The Weather App provides users with real-time weather information and a seven-day weather forecast through a simple and interactive interface.
