@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Check current weather conditions and forecasts for cities worldwide with Weather App.">
+
+    <meta name="theme-color" content="#0B1020">
+
+    <title>Weather App | Live Weather Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                <h1>WEATHER APP</h1>
+                <p>Real-time weather dashboard</p>
+            </div>
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle colour theme">
+                ☀ / ☾
+            </button>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+
+                <form class="search-form" id="searchForm">
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search city..."
+                        aria-label="Enter city name"
+                        autocomplete="off"
+                        required>
+
+                    <button type="submit" id="searchButton">
+                        SEARCH
+                    </button>
+
+                </form>
+
+                <button
+                    class="location-button"
+                    id="locationButton"
+                    type="button">
+
+                    <span>◎</span>
+                    Use My Location
+
+                </button>
+
+            </section>
+
+
+            <!-- STATUS MESSAGE -->
+            <p
+                class="status-message"
+                id="statusMessage"
+                role="status"
+                aria-live="polite">
+
+                Search for a city to view its weather.
+
+            </p>
+
+
+            <!-- CURRENT WEATHER -->
+            <section class="weather-section" id="weatherSection">
+
+                <div class="current-weather-card">
+
+                    <div class="weather-heading">
+
+                        <div>
+                            <p class="weather-label">CURRENT WEATHER</p>
+
+                            <h2 id="cityName">--</h2>
+
+                            <p id="weatherDate">--</p>
+                        </div>
+
+                        <div class="weather-icon" id="weatherIcon">
+                            🌤️
+                        </div>
+
+                    </div>
+
+
+                    <div class="temperature-section">
+
+                        <h3 id="temperature">--°C</h3>
+
+                        <p id="weatherDescription">
+                            Weather condition
+                        </p>
+
+                        <p id="feelsLike">
+                            Feels like --°C
+                        </p>
+
+                    </div>
+
+
+                    <!-- WEATHER DETAILS -->
+                    <div class="weather-details">
+
+                        <div class="detail-box">
+
+                            <span>💧</span>
+
+                            <p>Humidity</p>
+
+                            <strong id="humidity">--%</strong>
+
+                        </div>
+
+
+                        <div class="detail-box">
+
+                            <span>💨</span>
+
+                            <p>Wind Speed</p>
+
+                            <strong id="windSpeed">-- km/h</strong>
+
+                        </div>
+
+
+                        <div class="detail-box">
+
+                            <span>🌡️</span>
+
+                            <p>Feels Like</p>
+
+                            <strong id="feelsLikeDetail">--°C</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 7-DAY FORECAST -->
+            <section class="forecast-section">
+
+                <div class="section-heading">
+
+                    <h2>7-DAY FORECAST</h2>
+
+                </div>
+
+                <div class="forecast-container" id="forecastContainer">
+
+                    <p class="forecast-placeholder">
+                        Search for a city to view the forecast.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                Weather data powered by Open-Meteo API.
+            </p>
+
+            <p>
+                Educational project | Weather App
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
