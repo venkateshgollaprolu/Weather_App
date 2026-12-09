@@ -1,57 +1,83 @@
 
-/* ==========================================
-   WEATHER APP
-   STAGE 03: PREMIUM CSS DESIGN
-========================================== */
+/* ==================================================
+   PROJECT 04 — WEATHER APP
+   COMPLETE RESPONSIVE STYLESHEET
+   Design: Premium Glassmorphism
+================================================== */
 
 
-/* ==========================================
-   1. ROOT VARIABLES - DARK THEME
-========================================== */
+/* ==================================================
+   1. GOOGLE FONT
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* ==================================================
+   2. GLOBAL VARIABLES
+================================================== */
 
 :root {
-    --bg-color: #0B1020;
-    --glass-bg: rgba(255, 255, 255, 0.055);
-    --panel-bg: rgba(255, 255, 255, 0.07);
-    --input-bg: rgba(255, 255, 255, 0.08);
 
-    --accent: #00D5D8;
-    --accent-hover: #00BFC5;
+    /* Dark Theme */
 
-    --text-primary: #F4F7FB;
-    --text-secondary: #A3ADBF;
+    --bg-primary: #08111f;
+    --bg-secondary: #101d30;
 
-    --border-color: rgba(255, 255, 255, 0.12);
+    --surface: rgba(255, 255, 255, 0.055);
+    --surface-hover: rgba(255, 255, 255, 0.09);
 
-    --shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+    --border: rgba(255, 255, 255, 0.10);
+
+    --text-primary: #f4f8ff;
+    --text-secondary: #a4b2c5;
+    --text-muted: #718198;
+
+    --accent: #35c9f5;
+    --accent-hover: #15b6e8;
+
+    --success: #42d69b;
+    --danger: #ff6b6b;
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    --card-radius: 20px;
+
+    --transition: all 0.25s ease;
 }
 
 
-/* ==========================================
-   2. LIGHT THEME VARIABLES
-========================================== */
+/* ==================================================
+   3. LIGHT THEME VARIABLES
+================================================== */
 
 body[data-theme="light"] {
-    --bg-color: #EDF3FA;
-    --glass-bg: rgba(255, 255, 255, 0.82);
-    --panel-bg: rgba(255, 255, 255, 0.90);
-    --input-bg: #FFFFFF;
 
-    --accent: #008F9B;
-    --accent-hover: #007984;
+    --bg-primary: #edf3fa;
+    --bg-secondary: #ffffff;
 
-    --text-primary: #172337;
-    --text-secondary: #65748A;
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-hover: #ffffff;
 
-    --border-color: rgba(25, 45, 75, 0.12);
+    --border: rgba(15, 35, 60, 0.10);
 
-    --shadow: 0 20px 60px rgba(35, 55, 85, 0.12);
+    --text-primary: #15263d;
+    --text-secondary: #52647a;
+    --text-muted: #8290a3;
+
+    --accent: #078fc1;
+    --accent-hover: #087ca7;
+
+    --success: #139c70;
+    --danger: #d94343;
+
+    --shadow: 0 18px 45px rgba(30, 55, 85, 0.09);
 }
 
 
-/* ==========================================
-   3. GLOBAL RESET
-========================================== */
+/* ==================================================
+   4. RESET AND BASE STYLES
+================================================== */
 
 * {
     margin: 0;
@@ -64,82 +90,323 @@ html {
 }
 
 body {
+
     min-height: 100vh;
-    min-height: 100svh;
 
     font-family: 'Inter', sans-serif;
 
     background:
         radial-gradient(
-            circle at 15% 15%,
-            rgba(0, 213, 216, 0.12),
+            circle at 15% 10%,
+            rgba(25, 155, 210, 0.12),
             transparent 35%
         ),
         radial-gradient(
-            circle at 85% 85%,
-            rgba(65, 95, 220, 0.13),
+            circle at 90% 85%,
+            rgba(90, 90, 220, 0.10),
             transparent 35%
         ),
-        var(--bg-color);
+        var(--bg-primary);
 
     color: var(--text-primary);
 
-    padding: 35px 20px;
+    line-height: 1.6;
 
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
+    transition: var(--transition);
+
+    overflow-x: hidden;
 }
 
 button,
 input {
-    font-family: inherit;
+    font: inherit;
 }
 
 button {
     cursor: pointer;
 }
 
-button:focus-visible,
-input:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 
-/* ==========================================
-   4. MAIN CONTAINER
-========================================== */
+/* ==================================================
+   5. MAIN APPLICATION CONTAINER
+================================================== */
 
-.main-container {
-    width: 100%;
-    max-width: 1050px;
-    margin: 0 auto;
+.container,
+.app-container,
+main {
+
+    width: min(1100px, 92%);
+
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
-/* ==========================================
-   5. HEADER
-========================================== */
+/* ==================================================
+   6. HEADER
+================================================== */
 
 .header {
+
+    width: min(1100px, 92%);
+
+    margin: 30px auto 35px;
+
     display: flex;
-    align-items: center;
+
     justify-content: space-between;
+    align-items: center;
 
     gap: 20px;
-
-    margin-bottom: 35px;
 }
 
-.logo h1 {
-    font-size: 25px;
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 23px;
+
     font-weight: 800;
-    letter-spacing: 1.5px;
+
+    letter-spacing: -0.8px;
+
+    color: var(--text-primary);
 }
 
-.logo p {
-    margin-top: 7px;
+.logo span {
+    color: var(--accent);
+}
+
+
+/* ==================================================
+   7. THEME TOGGLE BUTTON
+================================================== */
+
+#themeToggle {
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+
+    transition: var(--transition);
+}
+
+#themeToggle:hover {
+
+    background: var(--surface-hover);
+
+    border-color: var(--accent);
+
+    transform: rotate(12deg);
+}
+
+
+/* ==================================================
+   8. SEARCH SECTION
+================================================== */
+
+.search-section,
+.search-container {
+
+    width: min(760px, 92%);
+
+    margin: 0 auto 28px;
+
+    text-align: center;
+}
+
+.search-section h1,
+.search-container h1 {
+
+    font-size: clamp(25px, 4vw, 36px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    margin-bottom: 8px;
+}
+
+.search-section p,
+.search-container p {
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   9. SEARCH FORM
+================================================== */
+
+#searchForm {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    width: 100%;
+}
+
+#cityInput {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 54px;
+
+    padding: 0 18px;
+
+    border-radius: 14px;
+
+    border: 1px solid var(--border);
+
+    outline: none;
+
+    background: var(--surface);
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+#cityInput::placeholder {
+    color: var(--text-muted);
+}
+
+#cityInput:focus {
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px rgba(53, 201, 245, 0.12);
+}
+
+
+/* ==================================================
+   10. SEARCH BUTTON
+================================================== */
+
+#searchButton {
+
+    min-width: 115px;
+
+    height: 54px;
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: var(--accent);
+
+    color: #061421;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    transition: var(--transition);
+}
+
+#searchButton:hover:not(:disabled) {
+
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px rgba(53, 201, 245, 0.20);
+}
+
+
+/* ==================================================
+   11. CURRENT LOCATION BUTTON
+================================================== */
+
+#locationButton {
+
+    min-height: 46px;
+
+    margin-top: 14px;
+
+    padding: 0 20px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+#locationButton:hover:not(:disabled) {
+
+    border-color: var(--accent);
+
+    color: var(--accent);
+
+    background: var(--surface-hover);
+}
+
+
+/* ==================================================
+   12. STATUS MESSAGE
+================================================== */
+
+#statusMessage {
+
+    width: min(760px, 92%);
+
+    min-height: 24px;
+
+    margin: 15px auto;
+
+    text-align: center;
 
     font-size: 13px;
 
@@ -147,537 +414,640 @@ input:focus-visible {
 }
 
 
-/* ==========================================
-   6. THEME TOGGLE
-========================================== */
+/* ==================================================
+   13. CURRENT WEATHER SECTION
+================================================== */
 
-.theme-toggle {
-    width: 46px;
-    height: 46px;
+#weatherSection {
 
-    flex-shrink: 0;
+    width: min(1000px, 92%);
 
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
+    margin: 35px auto;
 
-    background: var(--glass-bg);
+    padding: 30px;
 
-    color: var(--text-primary);
+    border: 1px solid var(--border);
 
-    font-size: 20px;
+    border-radius: 25px;
 
-    transition: all 0.3s ease;
-}
-
-.theme-toggle:hover {
-    transform: translateY(-3px);
-
-    border-color: var(--accent);
-
-    color: var(--accent);
-}
-
-
-/* ==========================================
-   7. SEARCH SECTION
-========================================== */
-
-.search-section {
-    margin-bottom: 22px;
-}
-
-.search-form {
-    display: flex;
-
-    gap: 12px;
-}
-
-.search-form input {
-    flex: 1;
-    min-width: 0;
-
-    height: 55px;
-
-    padding: 0 20px;
-
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-
-    background: var(--input-bg);
-
-    color: var(--text-primary);
-
-    font-size: 14px;
-
-    transition: border-color 0.3s ease;
-}
-
-.search-form input::placeholder {
-    color: var(--text-secondary);
-}
-
-.search-form input:focus {
-    border-color: var(--accent);
-    outline: none;
-}
-
-.search-form button {
-    min-width: 115px;
-
-    padding: 0 22px;
-
-    border: none;
-    border-radius: 14px;
-
-    background: var(--accent);
-
-    color: #06131D;
-
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-
-    transition: all 0.3s ease;
-}
-
-.search-form button:hover {
-    background: var(--accent-hover);
-
-    transform: translateY(-2px);
-}
-
-
-/* ==========================================
-   8. LOCATION BUTTON
-========================================== */
-
-.location-button {
-    margin-top: 14px;
-
-    padding: 10px 15px;
-
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-
-    background: var(--glass-bg);
-
-    color: var(--accent);
-
-    font-size: 12px;
-    font-weight: 600;
-
-    transition: all 0.3s ease;
-}
-
-.location-button:hover {
-    border-color: var(--accent);
-
-    background: var(--panel-bg);
-}
-
-.location-button span {
-    margin-right: 6px;
-
-    font-size: 16px;
-}
-
-
-/* ==========================================
-   9. STATUS MESSAGE
-========================================== */
-
-.status-message {
-    min-height: 22px;
-
-    margin: 18px 0;
-
-    color: var(--text-secondary);
-
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-
-/* ==========================================
-   10. CURRENT WEATHER CARD
-========================================== */
-
-.weather-section {
-    margin-top: 20px;
-}
-
-.current-weather-card {
-    padding: 35px;
-
-    background: var(--glass-bg);
-
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
+    background: var(--surface);
 
     backdrop-filter: blur(20px);
+
     -webkit-backdrop-filter: blur(20px);
 
     box-shadow: var(--shadow);
 
-    transition: background-color 0.3s ease;
+    animation: fadeIn 0.5s ease;
 }
 
 
-/* ==========================================
-   11. WEATHER HEADING
-========================================== */
+/* ==================================================
+   14. CITY AND DATE
+================================================== */
 
-.weather-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+#cityName {
 
-    gap: 20px;
-}
+    font-size: clamp(22px, 4vw, 30px);
 
-.weather-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    color: var(--accent);
-}
-
-.weather-heading h2 {
-    margin-top: 12px;
-
-    font-size: 25px;
     font-weight: 800;
+
+    letter-spacing: -0.7px;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
 }
 
 #weatherDate {
-    margin-top: 8px;
 
-    font-size: 12px;
+    margin-top: 5px;
 
     color: var(--text-secondary);
+
+    font-size: 13px;
+
+    text-align: center;
 }
 
-.weather-icon {
-    font-size: 65px;
+
+/* ==================================================
+   15. MAIN WEATHER DISPLAY
+================================================== */
+
+.weather-main {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 35px 10px;
 }
 
+#weatherIcon {
 
-/* ==========================================
-   12. TEMPERATURE DISPLAY
-========================================== */
+    font-size: clamp(65px, 10vw, 95px);
 
-.temperature-section {
-    margin-top: 25px;
+    line-height: 1.2;
+
+    filter: drop-shadow(
+        0 8px 20px rgba(53, 201, 245, 0.16)
+    );
 }
 
-.temperature-section h3 {
-    font-size: clamp(55px, 9vw, 85px);
+#temperature {
+
+    font-size: clamp(55px, 9vw, 82px);
+
     font-weight: 800;
+
+    line-height: 1.1;
 
     letter-spacing: -4px;
 
-    color: var(--accent);
+    color: var(--text-primary);
 }
 
-.temperature-section p {
+#weatherDescription {
+
     margin-top: 8px;
 
-    font-size: 14px;
+    color: var(--accent);
 
-    color: var(--text-secondary);
+    font-size: 16px;
+
+    font-weight: 600;
 }
 
 
-/* ==========================================
-   13. WEATHER DETAILS
-========================================== */
+/* ==================================================
+   16. WEATHER DETAILS
+================================================== */
 
 .weather-details {
+
     display: grid;
 
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 15px;
 
-    margin-top: 35px;
+    margin-top: 10px;
 }
 
-.detail-box {
-    padding: 20px 15px;
+.weather-detail-card,
+.weather-card,
+.detail-card {
 
-    background: var(--panel-bg);
+    min-width: 0;
 
-    border: 1px solid var(--border-color);
-    border-radius: 15px;
+    padding: 20px 12px;
 
-    transition: transform 0.3s ease;
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: var(--surface);
+
+    text-align: center;
+
+    transition: var(--transition);
 }
 
-.detail-box:hover {
-    transform: translateY(-3px);
+.weather-detail-card:hover,
+.weather-card:hover,
+.detail-card:hover {
+
+    transform: translateY(-4px);
+
+    background: var(--surface-hover);
+
+    border-color: rgba(53, 201, 245, 0.35);
 }
 
-.detail-box span {
-    font-size: 22px;
-}
+.weather-detail-card h3,
+.weather-card h3,
+.detail-card h3 {
 
-.detail-box p {
-    margin-top: 12px;
+    margin-bottom: 8px;
 
-    font-size: 11px;
+    font-size: 12px;
+
+    font-weight: 600;
 
     color: var(--text-secondary);
 }
 
-.detail-box strong {
-    display: block;
+.weather-detail-card p,
+.weather-card p,
+.detail-card p {
 
-    margin-top: 8px;
+    font-size: 21px;
 
-    font-size: 17px;
-}
-
-
-/* ==========================================
-   14. FORECAST SECTION
-========================================== */
-
-.forecast-section {
-    margin-top: 35px;
-}
-
-.section-heading {
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+
+    color: var(--text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+#feelsLikeDetail {
+    color: var(--accent);
 }
 
 
-/* ==========================================
-   15. FORECAST CONTAINER
-========================================== */
+/* ==================================================
+   17. FORECAST SECTION
+================================================== */
 
-.forecast-container {
+.forecast-section,
+.forecast-wrapper {
+
+    width: min(1100px, 92%);
+
+    margin: 45px auto;
+}
+
+.forecast-section h2,
+.forecast-wrapper h2 {
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==================================================
+   18. SEVEN-DAY FORECAST GRID
+================================================== */
+
+#forecastContainer {
+
     display: grid;
 
     grid-template-columns: repeat(7, minmax(0, 1fr));
 
     gap: 12px;
+
+    width: 100%;
+
+    margin-top: 20px;
 }
 
-.forecast-placeholder {
-    grid-column: 1 / -1;
 
-    padding: 25px;
+/* ==================================================
+   19. FORECAST CARDS
+================================================== */
 
-    background: var(--glass-bg);
+.forecast-card {
 
-    border: 1px solid var(--border-color);
-    border-radius: 15px;
+    min-width: 0;
+
+    padding: 18px 10px;
+
+    text-align: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: var(--surface);
+
+    transition: var(--transition);
+}
+
+.forecast-card:hover {
+
+    transform: translateY(-5px);
+
+    background: var(--surface-hover);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Forecast day */
+
+.forecast-day {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: var(--text-primary);
+
+    margin-bottom: 5px;
+}
+
+
+/* Forecast date */
+
+.forecast-date {
+
+    font-size: 12px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 14px;
+}
+
+
+/* Forecast icon */
+
+.forecast-icon {
+
+    font-size: 30px;
+
+    margin: 12px 0;
+}
+
+
+/* Forecast condition */
+
+.forecast-condition {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    min-height: 34px;
 
     color: var(--text-secondary);
+}
+
+
+/* Forecast temperatures */
+
+.forecast-temperatures {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 14px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.forecast-max {
+    color: var(--text-primary);
+}
+
+.forecast-min {
+    color: var(--text-muted);
+}
+
+
+/* ==================================================
+   20. RECENT SEARCHES
+================================================== */
+
+#recentSearches {
+
+    width: 100%;
+
+    margin-top: 22px;
+
+    text-align: left;
+}
+
+#recentSearches h3 {
+
+    margin-bottom: 12px;
 
     font-size: 13px;
 
-    text-align: center;
+    font-weight: 700;
+
+    color: var(--text-secondary);
 }
 
+.recent-search-list {
 
-/* ==========================================
-   16. FOOTER
-========================================== */
+    display: flex;
 
-.footer {
-    margin-top: 40px;
+    flex-wrap: wrap;
 
-    padding-top: 20px;
-
-    border-top: 1px solid var(--border-color);
-
-    text-align: center;
+    gap: 9px;
 }
 
-.footer p {
-    margin-top: 8px;
+.recent-search-item {
+
+    max-width: 100%;
+
+    padding: 9px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--surface);
 
     color: var(--text-secondary);
 
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+    overflow-wrap: anywhere;
+}
+
+.recent-search-item:hover {
+
+    color: var(--accent);
+
+    border-color: var(--accent);
+
+    background: var(--surface-hover);
+
+    transform: translateY(-2px);
 }
 
 
-/* ==========================================
-   17. TABLET RESPONSIVENESS
-========================================== */
+/* ==================================================
+   21. FOOTER
+================================================== */
+
+.footer {
+
+    width: min(1100px, 92%);
+
+    margin: 55px auto 25px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.footer a {
+
+    color: var(--accent);
+
+    font-weight: 600;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   22. ANIMATIONS
+================================================== */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   23. ACCESSIBILITY
+================================================== */
+
+button:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   24. TABLET RESPONSIVENESS
+================================================== */
 
 @media (max-width: 768px) {
 
-    body {
-        padding: 28px 18px;
-    }
-
-    .main-container {
-        max-width: 650px;
-    }
-
-    .current-weather-card {
-        padding: 28px;
-    }
-
-    .forecast-container {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-}
-
-
-/* ==========================================
-   18. MOBILE RESPONSIVENESS
-========================================== */
-
-@media (max-width: 480px) {
-
-    body {
-        padding: 22px 14px;
-    }
-
     .header {
+        margin-top: 22px;
         margin-bottom: 25px;
     }
 
-    .logo h1 {
+    #weatherSection {
+        padding: 25px 18px;
+    }
+
+    .weather-main {
+        gap: 22px;
+        padding: 28px 5px;
+    }
+
+    .weather-details {
+        gap: 10px;
+    }
+
+    .weather-detail-card,
+    .weather-card,
+    .detail-card {
+        padding: 17px 8px;
+    }
+
+    #forecastContainer {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* ==================================================
+   25. MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 480px) {
+
+    .header {
+        width: 90%;
+        margin-top: 18px;
+    }
+
+    .logo {
         font-size: 19px;
     }
 
-    .logo p {
-        font-size: 11px;
-    }
-
-    .theme-toggle {
+    #themeToggle {
         width: 42px;
         height: 42px;
     }
 
-    .search-form {
-        gap: 8px;
+    #searchForm {
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .search-form input {
-        height: 49px;
-
-        padding: 0 12px;
-
-        font-size: 12px;
+    #cityInput,
+    #searchButton {
+        width: 100%;
+        height: 50px;
     }
 
-    .search-form button {
-        min-width: 85px;
-
-        padding: 0 12px;
-
-        font-size: 10px;
+    #locationButton {
+        width: 100%;
     }
 
-    .current-weather-card {
-        padding: 22px 17px;
-
-        border-radius: 20px;
+    #weatherSection {
+        width: 92%;
+        padding: 23px 14px;
+        border-radius: 19px;
     }
 
-    .weather-heading h2 {
-        font-size: 21px;
+    .weather-main {
+        flex-direction: column;
+        gap: 12px;
+        padding: 25px 5px;
+        text-align: center;
     }
 
-    .weather-icon {
-        font-size: 48px;
+    #weatherIcon {
+        font-size: 70px;
     }
 
-    .temperature-section {
-        margin-top: 22px;
-    }
-
-    .temperature-section h3 {
-        font-size: 60px;
+    #temperature {
+        font-size: 65px;
     }
 
     .weather-details {
-        gap: 8px;
-
-        margin-top: 25px;
-    }
-
-    .detail-box {
-        padding: 15px 8px;
-    }
-
-    .detail-box span {
-        font-size: 19px;
-    }
-
-    .detail-box p {
-        font-size: 10px;
-    }
-
-    .detail-box strong {
-        font-size: 13px;
-    }
-
-    .forecast-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-
-/* ==========================================
-   19. SMALL MOBILE DEVICES
-========================================== */
-
-@media (max-width: 360px) {
-
-    .logo h1 {
-        font-size: 16px;
-    }
-
-    .search-form button {
-        min-width: 75px;
-    }
-
-    .weather-details {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .forecast-container {
         grid-template-columns: 1fr;
     }
 
-}
-
-
-/* ==========================================
-   20. ACCESSIBILITY
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-
-        scroll-behavior: auto !important;
-
-        transition-duration: 0.01ms !important;
-
-        animation-duration: 0.01ms !important;
-
-        animation-iteration-count: 1 !important;
-
+    .weather-detail-card,
+    .weather-card,
+    .detail-card {
+        padding: 15px;
     }
 
+    #forecastContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .forecast-card {
+        padding: 17px 8px;
+    }
+
+    .forecast-icon {
+        font-size: 28px;
+    }
+
+    .forecast-temperatures {
+        gap: 12px;
+    }
+
+    .forecast-section h2,
+    .forecast-wrapper h2 {
+        font-size: 19px;
+    }
+
+    .footer {
+        margin-top: 35px;
+    }
 }
+
+
+/* ==================================================
+   26. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 17px;
+    }
+
+    #temperature {
+        font-size: 56px;
+    }
+
+    #cityName {
+        font-size: 21px;
+    }
+
+    .forecast-card {
+        padding: 14px 6px;
+    }
+
+    .forecast-day {
+        font-size: 12px;
+    }
+
+    .forecast-condition {
+        font-size: 10px;
+    }
+
+    .forecast-temperatures {
+        font-size: 12px;
+        gap: 8px;
+    }
+}
+
+
+/* ==================================================
+   END OF WEATHER APP STYLESHEET
+================================================== */
